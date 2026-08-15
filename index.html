@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Item Name Picker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Configuration View -->
+    <main id="config-view" class="glass-module">
+        <header>
+            <h1 class="module-title">Data Matrix Input</h1>
+            <p class="subtitle">Enter variables (one per line):</p>
+        </header>
+
+        <textarea id="matrix-input" rows="8" placeholder="Enter names or topics here..."></textarea>
+
+        <div class="tool-bar">
+            <button id="btn-shuffle" class="icon-action" aria-label="Shuffle">&#x1F500;</button>
+
+            <div class="speed-control-wrapper">
+                <button id="btn-speed" class="icon-action" aria-label="Speed Settings">&#x2699;&#xFE0F;</button>
+                <div id="speed-dropdown" class="dropdown-panel hidden">
+                    <label>Duration: <span id="timer-display">2.0</span>s</label>
+                    <input type="range" id="timer-slider" min="0.5" max="40" step="0.5" value="2">
+                </div>
+            </div>
+        </div>
+
+        <button id="btn-initialize" class="primary-action">Initialize Sequence</button>
+    </main>
+
+    <!-- Decryption View -->
+    <main id="decryption-view" class="glass-module hidden">
+        <header>
+            <h1 class="module-title">Randomizer Protocol</h1>
+        </header>
+
+        <div id="output-screen">READY???</div>
+
+        <div class="control-group">
+            <button id="btn-trigger" class="primary-action">Trigger Selection</button>
+        </div>
+
+        <footer class="module-footer">
+            <button id="btn-modify" class="secondary-action">&#x270E; Modify Pool</button>
+        </footer>
+    </main>
+
+    <!-- Decision Overlay -->
+    <div id="decision-overlay" class="overlay-backdrop hidden">
+        <div class="glass-module dialog-box">
+            <h2 class="dialog-title">Subject Identified</h2>
+            <div id="dialog-result" class="glitch-text">UNKNOWN</div>
+            <p class="dialog-prompt">Action required for this subject:</p>
+
+            <div class="dialog-actions">
+                <button id="btn-retain" class="action-btn">Keep</button>
+                <button id="btn-discard" class="action-btn alert-btn">Remove</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
